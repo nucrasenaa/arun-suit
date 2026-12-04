@@ -1,5 +1,4 @@
 import { mkdir, writeFile } from 'node:fs/promises';
-import { extname } from 'node:path';
 
 const sourcePages = [
   { category: 'suit', label: 'สูท', take: 4, url: 'https://www.central.co.th/en/men/clothing/suits/suit-sets' },
@@ -49,10 +48,22 @@ async function getHits(page) {
   throw new Error(`No product payload found for ${page.url}`);
 }
 
-function cleanName(product) {
-  return (product.name_th || product.name_en || product.name || 'สินค้าตัวอย่าง')
+function withoutBrand(text, brand) {
+  const cleaned = brand ? text.replace(new RegExp(brand.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '') : text;
+  return cleaned
     .replace(/\s+/g, ' ')
+    .replace(/^\s*[|:/,-]+\s*|\s*[|:/,-]+\s*$/g, '')
     .trim();
+}
+
+function cleanName(product) {
+  return withoutBrand(product.name_th || product.name_en || product.name || 'สินค้าตัวอย่าง', product.brand_name || '');
+}
+
+function demoPrice(index) {
+  const budgetPrices = [390, 450, 490, 350, 300, 420, 500, 380, 450, 490, 390, 500, 350, 420, 450, 490, 300, 390, 450, 500, 350, 420, 490, 380, 450, 390, 500, 350, 420, 490, 450, 390, 500, 350, 420, 490];
+  const standardPrices = [590, 650, 690, 750, 790, 850, 900, 950, 990, 1050, 1100, 1150, 1190, 1250, 1290, 1350, 1390, 1450, 1490, 600, 800, 1200];
+  return index < budgetPrices.length ? budgetPrices[index] : standardPrices[(index - budgetPrices.length) % standardPrices.length];
 }
 
 function toRecord(product, page, index) {
@@ -60,9 +71,8 @@ function toRecord(product, page, index) {
   return {
     id: product.id || product.objectID || `${page.category}-${index}`,
     name: cleanName(product),
-    englishName: (product.name_en || '').replace(/\s+/g, ' ').trim(),
-    brand: product.brand_name || 'แบรนด์อ้างอิง',
-    price: Number(product.final_price || product.price || 0),
+    englishName: withoutBrand((product.name_en || '').replace(/\s+/g, ' ').trim(), product.brand_name || ''),
+    price: demoPrice(index),
     color: product.color_group_th || product.color_th || '',
     image: `/products/${product.id || product.objectID || `${page.category}-${index}`}.webp`,
     source: `https://www.central.co.th/th/${product.url_key || ''}`,
@@ -81,7 +91,7 @@ for (const page of sourcePages) {
     const relevant = page.category !== 'suit' || /สูทเซ็ต|suit set|suit-/i.test(text);
     return relevant && (product.image_url || product.image);
   }).slice(0, page.take);
-  all.push(...selected.map((product, index) => toRecord(product, page, index)));
+  all.push(...selected.map((product, index) => toRecord(product, page, all.length + index)));
 }
 
 const unique = [...new Map(all.map((product) => [product.id, product])).values()]
@@ -103,6 +113,6 @@ for (const product of unique) {
 }
 
 const sourceText = JSON.stringify(downloaded, null, 2);
-const moduleText = `export type ProductCategory = 'suit' | 'blazer' | 'shirt' | 'trousers';\n\nexport const categoryLabels: Record<ProductCategory, string> = { suit: 'สูท', blazer: 'เบลเซอร์', shirt: 'เสื้อเชิ้ต', trousers: 'กางเกงสแล็ค' };\n\nexport type Product = ${JSON.stringify(downloaded[0] || {}).replace(/\{[\s\S]*\}/, '{\n  id: string;\n  name: string;\n  englishName: string;\n  brand: string;\n  price: number;\n  color: string;\n  image: string;\n  source: string;\n  sourcePage: string;\n  category: ProductCategory;\n  categoryLabel: string;\n}')};\n\nexport const products: Product[] = ${sourceText};\n`;
+const moduleText = `export type ProductCategory = 'suit' | 'blazer' | 'shirt' | 'trousers';\n\nexport const categoryLabels: Record<ProductCategory, string> = { suit: 'สูท', blazer: 'เบลเซอร์', shirt: 'เสื้อเชิ้ต', trousers: 'กางเกงสแล็ค' };\n\nexport type Product = ${JSON.stringify(downloaded[0] || {}).replace(/\{[\s\S]*\}/, '{\n  id: string;\n  name: string;\n  englishName: string;\n  price: number;\n  color: string;\n  image: string;\n  source: string;\n  sourcePage: string;\n  category: ProductCategory;\n  categoryLabel: string;\n}')};\n\nexport const products: Product[] = ${sourceText};\n`;
 await writeFile('lib/products.ts', moduleText);
 console.log(`Collected ${downloaded.length} products and downloaded ${downloaded.length} images.`);

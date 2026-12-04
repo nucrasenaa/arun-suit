@@ -115,7 +115,6 @@ button { cursor: pointer; }
 .product-open { position: absolute; right: var(--space-sm); bottom: var(--space-sm); display: inline-flex; min-height: 32px; align-items: center; padding-inline: var(--space-sm); background: var(--color-accent); color: var(--color-accent-ink); font-size: var(--text-xs); }
 .product-card-body { padding-top: var(--space-md); }
 .product-card-meta { display: flex; justify-content: space-between; gap: var(--space-sm); color: var(--color-muted); font-size: var(--text-xs); }
-.product-card-meta span:last-child { text-align: right; }
 .product-card h3 { min-height: 2.45em; margin-top: var(--space-xs); }
 .product-card-price { display: flex; justify-content: space-between; gap: var(--space-sm); margin-top: var(--space-md); padding-top: var(--space-sm); border-top: var(--rule-hair) solid var(--color-rule); color: var(--color-muted); font-size: var(--text-sm); }
 .product-card-price strong { color: var(--color-ink); font-weight: 500; }

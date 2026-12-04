@@ -45,14 +45,13 @@ function ProductDialog({ product, onClose }: { product: Product; onClose: () => 
         <div className="dialog-copy">
           <p className="dialog-category">{product.categoryLabel}</p>
           <h2 id="product-dialog-title">{nameFor(product)}</h2>
-          <p className="dialog-brand">รายการอ้างอิงจาก {product.brand}</p>
           <p className="dialog-description">รายละเอียดและภาพชุดนี้ใช้เป็นตัวอย่างสำหรับคุยเรื่องทรง สี และการตัดเย็บกับ ARUN SUIT</p>
           <dl className="detail-list">
             <div><dt>ประเภท</dt><dd>{product.categoryLabel}</dd></div>
             <div><dt>สีที่แสดง</dt><dd>{product.color || 'สอบถามร้าน'}</dd></div>
-            <div><dt>ราคาอ้างอิง</dt><dd>฿{formatPrice(product.price)}</dd></div>
+            <div><dt>ราคา</dt><dd>฿{formatPrice(product.price)}</dd></div>
           </dl>
-          <p className="dialog-note">ราคานี้เป็นราคาอ้างอิงจากรายการออนไลน์ อาจเปลี่ยนตามผ้า ขนาด และรายละเอียดงานตัด</p>
+          <p className="dialog-note">ราคาที่แสดงจัดไว้สำหรับเว็บไซต์ อาจปรับตามผ้า ขนาด และรายละเอียดงานตัด</p>
           <div className="dialog-actions">
             <a className="button button-primary" href={`mailto:${company.email}?subject=${encodeURIComponent(`สอบถาม ${nameFor(product)}`)}`}>สอบถามชิ้นนี้</a>
             <a className="button button-secondary" href={`tel:${company.phone}`}>โทรหาร้าน</a>
@@ -72,8 +71,8 @@ function ProductCard({ product, onOpen }: { product: Product; onOpen: (product: 
       </button>
       <div className="product-card-body">
         <h3>{nameFor(product)}</h3>
-        <p className="product-card-meta"><span>{product.categoryLabel}</span><span>{product.brand}</span></p>
-        <p className="product-card-price"><span>ราคาอ้างอิง</span><strong>฿{formatPrice(product.price)}</strong></p>
+        <p className="product-card-meta"><span>{product.categoryLabel}</span></p>
+        <p className="product-card-price"><span>ราคา</span><strong>฿{formatPrice(product.price)}</strong></p>
       </div>
     </article>
   );
@@ -95,7 +94,7 @@ export default function ArunSuit() {
     const normalized = searchTerm.trim().toLowerCase();
     return products.filter((product) => {
       const categoryMatches = activeCategory === 'all' || product.category === activeCategory;
-      const textMatches = !normalized || `${nameFor(product)} ${product.englishName} ${product.brand} ${product.color}`.toLowerCase().includes(normalized);
+      const textMatches = !normalized || `${nameFor(product)} ${product.englishName} ${product.color}`.toLowerCase().includes(normalized);
       return categoryMatches && textMatches;
     });
   }, [activeCategory, searchTerm]);
