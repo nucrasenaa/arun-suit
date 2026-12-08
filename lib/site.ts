@@ -1,4 +1,4 @@
-export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://arunsuit.com';
+export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://arun-suit.com';
 
 export const company = {
   thaiName: 'บริษัท อรุณ สูท จำกัด',
