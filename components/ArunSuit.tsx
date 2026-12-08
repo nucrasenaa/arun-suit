@@ -147,7 +147,7 @@ export default function ArunSuit() {
             </div>
             <div className="hero-spec"><span>งานที่รับตัด</span><strong>สูท เบลเซอร์ เสื้อเชิ้ต ชุดทำงาน</strong><span>สำหรับบุรุษและสตรี</span></div>
           </div>
-          <figure className="hero-figure" data-slot="hero-atelier" data-alt="กรรไกร สายวัด และชอล์กบนโต๊ะตัดผ้า">
+          <figure className="hero-figure">
             <img src="/images/tailor-s-shop-werkstatt-2-1920.jpg" alt="กรรไกร สายวัด และชอล์กบนโต๊ะตัดผ้า" width="1920" height="1284" fetchPriority="high" />
             <figcaption><span>โต๊ะตัดก่อนเริ่มงาน</span><a href="https://commons.wikimedia.org/wiki/File:Tailor%C2%B4s_shop_-_Werkstatt_2.jpg" rel="noreferrer">ภาพโดย Wolfgang Sauber</a></figcaption>
           </figure>
@@ -201,7 +201,7 @@ export default function ArunSuit() {
 
       <section className="craft-section">
         <div className="container craft-grid">
-          <figure className="craft-figure" data-slot="craft-table" data-alt="มือกำลังเย็บผ้าบนจักรเย็บผ้า">
+          <figure className="craft-figure">
             <img src="/images/woman-sewing-a-face-mask-with-a-singer-machine-14-1920.jpg" alt="มือกำลังเย็บผ้าบนจักรเย็บผ้า" width="1920" height="1280" loading="lazy" />
             <figcaption>รายละเอียดเล็ก ๆ ทำให้ชุดนั่งสบายขึ้น <a href="https://commons.wikimedia.org/wiki/File:Woman_sewing_a_face_mask_with_a_Singer_machine_14.jpg" rel="noreferrer">ภาพโดย Tadeáš Bednarz</a></figcaption>
           </figure>
