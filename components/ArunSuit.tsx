@@ -149,7 +149,7 @@ export default function ArunSuit() {
           </div>
           <figure className="hero-figure">
             <img src="/images/tailor-s-shop-werkstatt-2-1920.jpg" alt="กรรไกร สายวัด และชอล์กบนโต๊ะตัดผ้า" width="1920" height="1284" fetchPriority="high" />
-            <figcaption><span>โต๊ะตัดก่อนเริ่มงาน</span><a href="https://commons.wikimedia.org/wiki/File:Tailor%C2%B4s_shop_-_Werkstatt_2.jpg" rel="noreferrer">ภาพโดย Wolfgang Sauber</a></figcaption>
+            <figcaption><span>โต๊ะตัดก่อนเริ่มงาน</span><span>บรรยากาศงานตัดเย็บ</span></figcaption>
           </figure>
         </div>
       </section>
@@ -182,7 +182,7 @@ export default function ArunSuit() {
         <div className="container">
           <div className="section-heading catalogue-heading">
             <div><h2>แคตตาล็อกสำหรับเริ่มคุย</h2></div>
-            <p>สินค้าจริงจากรายการออนไลน์ ใช้ดูเป็นแนวทางเรื่องทรง สี และงบประมาณก่อนปรึกษาร้าน</p>
+            <p>เลือกทรง สี และงบประมาณให้เหมาะกับงาน แล้วปรึกษาร้านได้โดยตรง</p>
           </div>
           <div className="catalogue-tools">
             <div className="filter-list" aria-label="กรองประเภทสินค้า">
@@ -203,7 +203,7 @@ export default function ArunSuit() {
         <div className="container craft-grid">
           <figure className="craft-figure">
             <img src="/images/woman-sewing-a-face-mask-with-a-singer-machine-14-1920.jpg" alt="มือกำลังเย็บผ้าบนจักรเย็บผ้า" width="1920" height="1280" loading="lazy" />
-            <figcaption>รายละเอียดเล็ก ๆ ทำให้ชุดนั่งสบายขึ้น <a href="https://commons.wikimedia.org/wiki/File:Woman_sewing_a_face_mask_with_a_Singer_machine_14.jpg" rel="noreferrer">ภาพโดย Tadeáš Bednarz</a></figcaption>
+            <figcaption>รายละเอียดเล็ก ๆ ทำให้ชุดนั่งสบายขึ้น <span>ใส่ใจทุกขั้นตอนของงานตัดเย็บ</span></figcaption>
           </figure>
           <div className="craft-copy">
             <h2>รายละเอียดเริ่มที่การวัด</h2>
@@ -230,7 +230,7 @@ export default function ArunSuit() {
 
       <footer className="site-footer">
         <div className="container footer-top"><div><p className="footer-wordmark">ARUN SUIT</p><p>{company.englishName}</p></div><div className="footer-links"><a href="#top">กลับด้านบน</a><a href="#catalogue">แคตตาล็อก</a></div></div>
-        <div className="container footer-bottom"><span>{company.thaiName}</span><span>Photographs: <a href="https://commons.wikimedia.org/wiki/File:Tailor%C2%B4s_shop_-_Werkstatt_2.jpg" rel="noreferrer">Wolfgang Sauber (CC BY-SA 3.0)</a>, <a href="https://commons.wikimedia.org/wiki/File:Woman_sewing_a_face_mask_with_a_Singer_machine_14.jpg" rel="noreferrer">Tadeáš Bednarz (CC BY-SA 4.0)</a></span></div>
+        <div className="container footer-bottom"><span>{company.thaiName}</span><span>งานตัดเย็บที่ใส่ใจในรายละเอียด</span></div>
       </footer>
 
       {selectedProduct ? <ProductDialog product={selectedProduct} onClose={() => setSelectedProduct(null)} /> : null}
